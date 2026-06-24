@@ -1,10 +1,8 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:udhari/core/routes/app_routes.dart';
 import 'package:udhari/features/home/presentation/controller/home_controller.dart';
-
 import '../../../data/data_model.dart';
 
 class HomePage extends GetWidget<HomeController> {
@@ -12,78 +10,131 @@ class HomePage extends GetWidget<HomeController> {
 
   @override
   Widget build(BuildContext context) {
+    const primaryDarkGreen = Color(0xFF0F5132);
+    const accentGreen = Color(0xFF81C784);
+    const matteDark = Color(0xFF111A12);
+    const scaffoldBg = Color(0xFFF5F8F6);
+
     return Scaffold(
-      backgroundColor: Colors.purple.shade100,
+      backgroundColor: scaffoldBg,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: primaryDarkGreen,
         automaticallyImplyLeading: false,
-        title: ShaderMask(
-          blendMode: BlendMode.srcIn,
-          shaderCallback: (bounds) => LinearGradient(
-            colors: [Colors.black, Colors.greenAccent],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ).createShader(Rect.fromLTWH(0, 0, bounds.width, bounds.height)),
-          child: Text(
-            "UDHARI",
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-              letterSpacing: 1.2,
+        elevation: 0,
+        title: Row(
+          children: [
+            Text(
+              "Udhari",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: Colors.white,
+                letterSpacing: -0.5,
+              ),
             ),
-          ),
+            Text(
+              "Plus",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                color: accentGreen,
+                letterSpacing: -0.5,
+              ),
+            ),
+          ],
         ),
         actions: [
-          IconButton(
-            onPressed: () {},
-            icon: Icon(Icons.settings_outlined, color: Colors.black54),
+          PopupMenuButton<String>(
+            icon: Icon(Icons.more_vert, size: 24, color: scaffoldBg),
+            onSelected: (value) {
+              switch (value) {
+                case 'about':
+                  Get.toNamed(AppRoutes.about);
+                  break;
+
+                case 'privacy':
+                  Get.toNamed(AppRoutes.privacy);
+                  break;
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(value: 'about', child: Text('About UdhariPlus')),
+              PopupMenuItem(value: 'privacy', child: Text('Privacy Policy')),
+            ],
           ),
         ],
       ),
-
       body: Column(
         children: [
+          // 1. Core Header Balance Summary Layout Block
           Obx(
             () => Container(
-              color: Colors.purple.shade100,
+              padding: EdgeInsets.only(bottom: 20, left: 6, right: 6),
+              decoration: BoxDecoration(
+                color: primaryDarkGreen,
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(24),
+                  bottomRight: Radius.circular(24),
+                ),
+              ),
               child: Row(
                 children: [
                   _moneyContainer(
                     titleType: 'YOU HAVE TO GIVE',
                     money: controller.totalGive.value.toStringAsFixed(0),
-                    color: Colors.redAccent,
-                    bgColor: Colors.red.shade50,
+                    color: Colors.redAccent.shade700,
                   ),
                   _moneyContainer(
                     titleType: 'YOU WILL GET BACK',
                     money: controller.totalGet.value.toStringAsFixed(0),
-                    color: Colors.green.shade700,
-                    bgColor: Colors.green.shade50,
+                    color: Color(0xFF2E7D32),
                   ),
                 ],
               ),
             ),
           ),
 
+          // 2. Modern Customer Searching Field
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-            child: TextField(
-              onChanged: (value) => controller.filterContacts(value),
-              decoration: InputDecoration(
-                hintText: "Search customer...",
-                prefixIcon: Icon(Icons.search, size: 20),
-                filled: true,
-                fillColor: Colors.white,
-                contentPadding: EdgeInsets.symmetric(vertical: 0),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide.none,
+            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            child: Container(
+              decoration: BoxDecoration(
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black12,
+                    blurRadius: 10,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: TextField(
+                onChanged: (value) => controller.filterContacts(value),
+                style: TextStyle(color: matteDark),
+                decoration: InputDecoration(
+                  hintText: "Search customer...",
+                  hintStyle: TextStyle(color: Colors.grey),
+                  prefixIcon: Icon(
+                    Icons.search,
+                    size: 22,
+                    color: primaryDarkGreen,
+                  ),
+                  filled: true,
+                  fillColor: Colors.white,
+                  contentPadding: EdgeInsets.symmetric(vertical: 14),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: Colors.grey.shade200),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: primaryDarkGreen, width: 1.5),
+                  ),
                 ),
               ),
             ),
           ),
 
+          // 3. Customer List Pipeline Rendering Area
           Expanded(
             child: Obx(() {
               if (controller.filteredContactList.isEmpty) {
@@ -93,14 +144,15 @@ class HomePage extends GetWidget<HomeController> {
                     children: [
                       Icon(
                         Icons.people_outline,
-                        size: 80,
+                        size: 70,
                         color: Colors.grey.shade300,
                       ),
-                      SizedBox(height: 16),
+                      SizedBox(height: 12),
                       Text(
-                        "No contact found",
+                        "No contacts logged yet",
                         style: TextStyle(
                           color: Colors.grey,
+                          fontSize: 15,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -109,18 +161,41 @@ class HomePage extends GetWidget<HomeController> {
                 );
               }
               return ListView.separated(
-                padding: EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 itemCount: controller.filteredContactList.length,
-                separatorBuilder: (context, index) => SizedBox(height: 2),
+                separatorBuilder: (context, index) => SizedBox(height: 10),
                 itemBuilder: (context, index) {
                   final item = controller.filteredContactList[index];
+                  final balance = item.balance ?? 0.0;
+
+                  // Define trailing text metadata states dynamically
+                  Color displayColor = Colors.grey;
+                  String prefix = "";
+                  if (balance > 0) {
+                    displayColor = Color(0xFF2E7D32);
+                    prefix = "+ ";
+                  } else if (balance < 0) {
+                    displayColor = Colors.redAccent.shade700;
+                    prefix = "- ";
+                  }
                   return Container(
-                    margin: EdgeInsets.only(bottom: 8),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: Colors.grey.shade100),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withAlpha(8),
+                          blurRadius: 8,
+                          offset: Offset(0, 2),
+                        ),
+                      ],
                     ),
                     child: ListTile(
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 4,
+                      ),
                       onTap: () async {
                         await Get.toNamed(
                           AppRoutes.individualDetailPage,
@@ -128,17 +203,20 @@ class HomePage extends GetWidget<HomeController> {
                         );
                         controller.refreshPage();
                       },
-                      //LongPress to delete the Customer........................
                       onLongPress: () {
                         Get.defaultDialog(
                           title: "Delete Customer?",
+                          titleStyle: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: matteDark,
+                          ),
                           middleText:
-                              "Are you sure you want to delete ${item.fullName}? "
-                              "This will erase all their transaction records permanently.",
+                              "Are you sure you want to delete ${item.fullName}? All transaction history will be permanently wiped.",
                           textConfirm: "Delete",
                           textCancel: "Cancel",
                           confirmTextColor: Colors.white,
-                          buttonColor: Colors.redAccent,
+                          buttonColor: Colors.redAccent.shade700,
+                          cancelTextColor: matteDark,
                           onConfirm: () {
                             if (item.id != null) {
                               controller.deleteCustomer(item.id!);
@@ -148,66 +226,54 @@ class HomePage extends GetWidget<HomeController> {
                         );
                       },
                       leading: CircleAvatar(
-                        backgroundColor: Colors.blue.shade50,
+                        radius: 22,
+                        backgroundColor: primaryDarkGreen.withOpacity(0.1),
                         child: Text(
-                          item.fullName[0].toUpperCase(),
+                          item.fullName.isNotEmpty
+                              ? item.fullName[0].toUpperCase()
+                              : "?",
                           style: TextStyle(
-                            color: Colors.blue.shade700,
+                            color: primaryDarkGreen,
                             fontWeight: FontWeight.bold,
+                            fontSize: 16,
                           ),
                         ),
                       ),
                       title: Text(
                         item.fullName,
                         style: TextStyle(
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.bold,
                           fontSize: 16,
+                          color: matteDark,
                         ),
                       ),
-                      subtitle: Text(
-                        item.selectedPhoneNumber,
-                        style: TextStyle(fontSize: 12),
+                      subtitle: Padding(
+                        padding: EdgeInsets.only(top: 4),
+                        child: Text(
+                          item.selectedPhoneNumber,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
                       ),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          // Get the contact's balance (default to 0.0 if null)
-                          (() {
-                            final balance = item.balance ?? 0.0;
-
-                            // If balance is 0, show a neutral indicator
-                            if (balance == 0) {
-                              return const Text(
-                                "₹0",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.grey,
-                                  fontSize: 14,
-                                ),
-                              );
-                            }
-
-                            // If balance is positive, you will get money back (Green)
-                            // If balance is negative, you owe money (Red)
-                            final isGettingBack = balance > 0;
-                            final displayColor = isGettingBack
-                                ? Colors.green.shade700
-                                : Colors.redAccent;
-                            final prefix = isGettingBack ? "+" : "-";
-
-                            return Text(
-                              "$prefix ₹${balance.abs().toStringAsFixed(0)}",
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: displayColor,
-                                fontSize: 14,
-                              ),
-                            );
-                          })(),
-                          const SizedBox(width: 4),
-                          const Icon(
+                          Text(
+                            balance == 0
+                                ? "₹0"
+                                : "$prefix₹${balance.abs().toStringAsFixed(0)}",
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: displayColor,
+                              fontSize: 15,
+                            ),
+                          ),
+                          SizedBox(width: 6),
+                          Icon(
                             Icons.chevron_right,
-                            size: 20,
+                            size: 18,
                             color: Colors.grey,
                           ),
                         ],
@@ -221,12 +287,17 @@ class HomePage extends GetWidget<HomeController> {
         ],
       ),
 
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.green,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: primaryDarkGreen,
+        foregroundColor: Colors.white,
+        elevation: 4,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         onPressed: _showBottomSheet,
-        child: Icon(CupertinoIcons.add, size: 26, fontWeight: FontWeight.bold),
+        icon: Icon(CupertinoIcons.add, size: 20, fontWeight: FontWeight.bold),
+        label: Text(
+          "ADD ENTRY",
+          style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.5),
+        ),
       ),
     );
   }
@@ -235,27 +306,40 @@ class HomePage extends GetWidget<HomeController> {
     required String titleType,
     required String money,
     required Color color,
-    required Color bgColor,
   }) {
     return Expanded(
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+        margin: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.06),
+              blurRadius: 10,
+              offset: Offset(0, 4),
+            ),
+          ],
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               titleType,
-              style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-            ),
-            Text(
-              "₹ $money",
               style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: Colors.grey.shade500,
+                letterSpacing: 0.3,
+              ),
+            ),
+            SizedBox(height: 6),
+            Text(
+              "₹$money",
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
                 color: color,
               ),
             ),
@@ -268,39 +352,72 @@ class HomePage extends GetWidget<HomeController> {
   void _showBottomSheet() {
     Get.bottomSheet(
       Container(
-        padding: EdgeInsets.symmetric(vertical: 20),
+        padding: EdgeInsets.symmetric(vertical: 24, horizontal: 16),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(20),
-            topRight: Radius.circular(20),
+            topLeft: Radius.circular(24),
+            topRight: Radius.circular(24),
           ),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              "Add New",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Text(
+                "Create New Transaction Ledger",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF111A12),
+                ),
+              ),
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 12),
             ListTile(
-              leading: Icon(Icons.contacts, color: Colors.redAccent),
-              title: Text("Select from Contacts"),
+              leading: Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(Icons.contacts, color: Colors.blue),
+              ),
+              title: Text(
+                "Select from Device Contacts",
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text("Import details directly from address directory"),
               onTap: () {
                 Get.back();
                 controller.getContactDetail();
               },
             ),
+            SizedBox(height: 8),
             ListTile(
-              leading: Icon(Icons.edit, color: Colors.green),
-              title: Text("Add Manually"),
+              leading: Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Colors.orange.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(Icons.edit, color: Colors.orange),
+              ),
+              title: Text(
+                "Add Customer Manually",
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                "Type name and mobile identifier specifications manually",
+              ),
               onTap: () {
                 Get.back();
-                _abbNewContact();
+                _addNewContact();
               },
             ),
-            SizedBox(height: 20),
+            SizedBox(height: 16),
           ],
         ),
       ),
@@ -308,88 +425,114 @@ class HomePage extends GetWidget<HomeController> {
     );
   }
 
-  void _abbNewContact() {
+  void _addNewContact() {
     Get.bottomSheet(
       Container(
-        padding: EdgeInsets.all(20),
+        padding: EdgeInsets.only(
+          top: 24,
+          left: 24,
+          right: 24,
+          bottom:
+              Get.mediaQuery.viewInsets.bottom +
+              24, // Adapts layout contextually above keyboard layouts
+        ),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Add new contact",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              "Add New Customer",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF111A12),
+              ),
             ),
-            SizedBox(height: 15),
-
+            SizedBox(height: 20),
             TextField(
               controller: controller.nameController,
-              style: TextStyle(color: Colors.black),
+              style: TextStyle(color: Color(0xFF111A12)),
               decoration: InputDecoration(
-                labelText: "Full name",
-                labelStyle: TextStyle(color: Colors.black),
+                labelText: "Full Name",
+                labelStyle: TextStyle(color: Colors.grey),
                 filled: true,
-                fillColor: Colors.purple.shade50,
-                border: OutlineInputBorder(
+                fillColor: Colors.grey.shade50,
+                enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Color(0xFF0F5132), width: 1.5),
                 ),
               ),
             ),
-
-            SizedBox(height: 15),
-
+            SizedBox(height: 16),
             TextField(
               controller: controller.numberController,
               keyboardType: TextInputType.phone,
-              style: TextStyle(color: Colors.black),
+              style: TextStyle(color: Color(0xFF111A12)),
               decoration: InputDecoration(
-                labelText: "Phone number",
-                labelStyle: TextStyle(color: Colors.black),
+                labelText: "Phone Number",
+                labelStyle: TextStyle(color: Colors.grey),
                 filled: true,
-                fillColor: Colors.purple.shade50,
-                border: OutlineInputBorder(
+                fillColor: Colors.grey.shade50,
+                enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Colors.grey.shade200),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide(color: Color(0xFF0F5132), width: 1.5),
                 ),
               ),
             ),
-            SizedBox(height: 15),
-
+            SizedBox(height: 24),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
-                minimumSize: Size(Get.size.width * .9, 50),
-                backgroundColor: Colors.black,
+                minimumSize: Size(Get.size.width, 52),
+                backgroundColor: Color(0xFF0F5132),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
+                elevation: 0,
               ),
               onPressed: () async {
-                Get.back();
-                if (controller.nameController.text.isNotEmpty &&
-                    controller.numberController.text.isNotEmpty) {
+                if (controller.nameController.text.trim().isNotEmpty &&
+                    controller.numberController.text.trim().isNotEmpty) {
+                  Get.back();
                   await controller.saveContactDetails(
                     ContactDataModel(
-                      fullName: controller.nameController.text,
-                      selectedPhoneNumber: controller.numberController.text,
+                      fullName: controller.nameController.text.trim(),
+                      selectedPhoneNumber: controller.numberController.text
+                          .trim(),
                     ),
                   );
                   controller.clearControllers();
                 } else {
-                  Get.snackbar("Error", "Please fill all fields");
+                  Get.snackbar(
+                    "Missing Information",
+                    "Please populate name and number criteria fields.",
+                    snackPosition: SnackPosition.BOTTOM,
+                    backgroundColor: Colors.redAccent,
+                    colorText: Colors.white,
+                  );
                 }
               },
               child: Text(
-                "SAVE CONTACT",
+                "SAVE SECURELY",
                 style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
-                  letterSpacing: 1,
+                  letterSpacing: 0.5,
+                  fontSize: 15,
                 ),
               ),
             ),
-            SizedBox(height: 10),
           ],
         ),
       ),

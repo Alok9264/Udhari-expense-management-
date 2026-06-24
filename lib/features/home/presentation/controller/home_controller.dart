@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_native_contact_picker/flutter_native_contact_picker.dart';
 import 'package:flutter_native_contact_picker/model/contact.dart';
@@ -34,7 +33,6 @@ class HomeController extends GetxController {
   @override
   void onInit() {
     _loadDatabase();
-    init();
     super.onInit();
   }
 
@@ -235,12 +233,4 @@ GROUP BY c.$_id
       Get.snackbar("Error", "Failed to delete record: $e");
     }
   }
-}
-
-//FirebaseMessaging(Notification Token).......................................
-final _messaging = FirebaseMessaging.instance;
-
-Future<void> init() async {
-  var token = await _messaging.getToken();
-  log("Notification serivces: $token");
 }

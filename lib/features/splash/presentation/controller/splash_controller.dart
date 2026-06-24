@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 import 'package:udhari/core/routes/app_routes.dart';
 
 class SplashController extends GetxController {
