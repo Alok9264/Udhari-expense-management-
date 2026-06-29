@@ -18,21 +18,17 @@ class AboutDev extends StatelessWidget {
         automaticallyImplyLeading: false,
         elevation: 0,
         leading: Container(
-          margin: const EdgeInsets.all(8),
+          margin: EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: const Color(0x33FFFFFF),
+            color: Color(0x33FFFFFF),
             borderRadius: BorderRadius.circular(12),
           ),
           child: IconButton(
             onPressed: () => Get.back(),
-            icon: const Icon(
-              Icons.arrow_back_ios_new,
-              color: Colors.white,
-              size: 18,
-            ),
+            icon: Icon(Icons.arrow_back_ios_new, color: Colors.white, size: 18),
           ),
         ),
-        title: const Text(
+        title: Text(
           "About UdhariPlus",
           style: TextStyle(
             color: Colors.white,
@@ -43,10 +39,10 @@ class AboutDev extends StatelessWidget {
       ),
 
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: EdgeInsets.all(20),
         child: Column(
           children: [
-            const SizedBox(height: 10),
+            SizedBox(height: 10),
 
             /// App Logo
             CircleAvatar(
@@ -63,9 +59,9 @@ class AboutDev extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 16),
+            SizedBox(height: 16),
 
-            const Text(
+            Text(
               "UdhariPlus",
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -75,18 +71,18 @@ class AboutDev extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
 
             Text(
               "Smart Credit Management App",
               style: TextStyle(fontSize: 15, color: Colors.grey.shade700),
             ),
 
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
 
             /// About App Card
             Container(
-              padding: const EdgeInsets.all(18),
+              padding: EdgeInsets.all(18),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(18),
@@ -94,11 +90,11 @@ class AboutDev extends StatelessWidget {
                   BoxShadow(
                     color: Colors.black.withOpacity(.05),
                     blurRadius: 10,
-                    offset: const Offset(0, 4),
+                    offset: Offset(0, 4),
                   ),
                 ],
               ),
-              child: const Column(
+              child: Column(
                 children: [
                   Icon(
                     Icons.account_balance_wallet_outlined,
@@ -120,7 +116,7 @@ class AboutDev extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
 
             /// Features
             _infoTile(
@@ -155,99 +151,16 @@ class AboutDev extends StatelessWidget {
 
             _infoTile(Icons.code, "Built With", "Flutter, Dart, GetX & SQLite"),
 
-            const SizedBox(height: 24),
-
-            /// Developer Card
-            Container(
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(.05),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: Column(
-                children: [
-                  CircleAvatar(
-                    radius: 60,
-                    backgroundColor: primaryDarkGreen,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(100),
-                      child: Image.network(
-                        "https://media.licdn.com/dms/image/v2/D5603AQGy1eua2BTp-w/profile-displayphoto-crop_800_800/B56ZxbeeHEKgAI-/0/1771061242925?e=1783555200&v=beta&t=VBsJqZeo1lUJzqfUkUym0q-7PSiCJAY4o-HJAWsitLY",
-                        width: Get.size.width * .3,
-                        height: Get.size.height * .15,
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 12),
-
-                  const Text(
-                    "Developed By",
-                    style: TextStyle(color: Colors.grey, fontSize: 13),
-                  ),
-
-                  const SizedBox(height: 4),
-
-                  const Text(
-                    "Alok Kumar Mishra",
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                  ),
-
-                  const SizedBox(height: 6),
-
-                  Text(
-                    "Flutter Developer",
-                    style: TextStyle(color: Colors.grey.shade700),
-                  ),
-
-                  const SizedBox(height: 20),
-
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            // Launch LinkedIn URL
-                          },
-                          icon: const Icon(Icons.business),
-                          label: const Text("LinkedIn"),
-                        ),
-                      ),
-
-                      const SizedBox(width: 12),
-
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: () {
-                            // Launch GitHub URL
-                          },
-                          icon: const Icon(Icons.code),
-                          label: const Text("GitHub"),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 24),
+            SizedBox(height: 24),
 
             /// Footer
             Container(
-              padding: const EdgeInsets.all(16),
+              padding: EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: primaryDarkGreen,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Column(
+              child: Column(
                 children: [
                   Icon(Icons.favorite, color: Colors.white, size: 30),
 
@@ -274,7 +187,7 @@ class AboutDev extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: 30),
+            SizedBox(height: 30),
 
             Text(
               "Version 1.0.0",
@@ -288,8 +201,8 @@ class AboutDev extends StatelessWidget {
 
   static Widget _infoTile(IconData icon, String title, String value) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(16),
+      margin: EdgeInsets.only(bottom: 12),
+      padding: EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
@@ -297,15 +210,15 @@ class AboutDev extends StatelessWidget {
           BoxShadow(
             color: Colors.black.withOpacity(.03),
             blurRadius: 6,
-            offset: const Offset(0, 2),
+            offset: Offset(0, 2),
           ),
         ],
       ),
       child: Row(
         children: [
-          Icon(icon, color: const Color(0xFF0F5132)),
+          Icon(icon, color: Color(0xFF0F5132)),
 
-          const SizedBox(width: 15),
+          SizedBox(width: 15),
 
           Expanded(
             child: Column(
@@ -313,21 +226,18 @@ class AboutDev extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
                     color: Colors.grey,
                   ),
                 ),
 
-                const SizedBox(height: 4),
+                SizedBox(height: 4),
 
                 Text(
                   value,
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                  ),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
                 ),
               ],
             ),

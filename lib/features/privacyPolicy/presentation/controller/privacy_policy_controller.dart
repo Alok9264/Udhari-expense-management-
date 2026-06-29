@@ -25,6 +25,6 @@ class PrivacyPolicyController extends GetxController {
           },
         ),
       )
-      ..loadRequest(Uri.parse('https://google.com'));
+      ..loadRequest(Uri.parse('https://alok9264.github.io/UdhariPlus-Website/privacy-policy.html'));
   }
 }
